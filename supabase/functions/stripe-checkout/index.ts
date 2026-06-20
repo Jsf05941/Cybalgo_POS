@@ -41,6 +41,7 @@ const normalizeUrl = (value: string) => {
 };
 const successUrl = normalizeUrl(Deno.env.get("CYBALGO_CHECKOUT_SUCCESS_URL") ?? "https://cybalgo-pay.vercel.app/billing/success");
 const cancelUrl = normalizeUrl(Deno.env.get("CYBALGO_CHECKOUT_CANCEL_URL") ?? "https://cybalgo-pay.vercel.app/billing/cancel");
+const TRIAL_PERIOD_DAYS = 7;
 
 const getStripe = () =>
   new Stripe(stripeSecretKey, {
@@ -119,6 +120,7 @@ Deno.serve(async (request) => {
         device_id: payload.deviceId ?? ""
       },
       subscription_data: {
+        trial_period_days: TRIAL_PERIOD_DAYS,
         metadata: {
           checkout_id: checkoutId,
           business_id: payload.businessId ?? "",
